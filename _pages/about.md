@@ -32,8 +32,8 @@ News
 ========
 <div class="news-scroll">
   <ul>
-    <li> May 2026: <a href="https://arxiv.org/abs/2501.15419">One paper has been accepted by SIAM Journal on Optimization.</a></li>
-    <li> Apr. 2026: <a href="https://arxiv.org/abs/2209.00822">One paper has been accepted by ACM Transactions on Economics and Computation.</a></li>
+    <li> May 2026: <a href="https://epubs.siam.org/doi/10.1137/25M1763871">One paper has been accepted by SIAM Journal on Optimization.</a></li>
+    <li> Apr. 2026: <a href="https://dl.acm.org/doi/10.1145/3811815">One paper has been accepted by ACM Transactions on Economics and Computation.</a></li>
     <li> Apr. 2026: <a href="https://www.rd.ntt/e/cs/team_project/icl/ls/">Joined NTT, Inc. as a researcher.</a></li>
     <li> Mar. 2026: Received a Ph.D. from The University of Tokyo.</li>
     <li> Oct. 2025: <a href="https://link.springer.com/article/10.1007/s10957-025-02885-0">One paper has been accepted by Journal of Optimization Theory and Applications.</a></li>
