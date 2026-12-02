@@ -1,6 +1,7 @@
 ---
 layout: archive
-title: " "
+title: "Curriculum Vitae"
+description: "Education, work experience, teaching, awards, grants, and fellowships of Mitsuaki Obara."
 permalink: /cv/
 author_profile: true
 redirect_from:
@@ -10,7 +11,7 @@ redirect_from:
 {% include base_path %}
 
 Education
-======
+--------
 * Mar. 2026: Doctor of Philosophy in Information Science and Technology, The University of Tokyo
   * Department of Mathematical Informatics
   * Supervisor: [Akiko Takeda](https://www.or.mist.i.u-tokyo.ac.jp/takeda/index-e.html) 
@@ -22,7 +23,7 @@ Education
   * Supervisor: [Hiroshi Hirai](https://www.math.nagoya-u.ac.jp/~hirai.hiroshi/index.html) 
 
 Work Experience
-======
+--------
 * Apr. 2026 -- Present: Researcher
   * Communication Science Laboratories, NTT, Inc.
 * Apr. 2025 -- Mar.2026: Research Part-time Worker I
@@ -39,20 +40,20 @@ Work Experience
   * Center for Brain Science, RIKEN
   
 Teaching
-======
+--------
 * Apr. 2021 -- Sep. 2021: Teaching Assistant, Advanced Core in Linear Algebra, The University of Tokyo
 * Sep. 2019 -- Mar. 2020: Teaching Assistant, Mathematics 1D, The University of Tokyo
 * Apr. 2019 -- Jun. 2019: Teaching Assistant, Exercises in Mathematical Information Engineering 1C, The University of Tokyo
 
 <!-- Professional Services
-======
+--------
 - Referees
   SIAM Journal on Optimization, Journal of the Operations Research Society of Japan
 * 2025: 2 journals
 -->
   
 Awards
-======
+--------
 - Academic awards
   - Jun. 2025: Outstanding Presentation Award, Research Association of Optimization Theory and Algorithms
   - Dec. 2021: Excellent Presentation Award, GCL/IIW Poster Session
@@ -68,7 +69,7 @@ Awards
   - Sep. 2017: Top Performance and 4th Overall Place, Bloomberg Global Investment Contest
 
 Others
-======
+--------
 <!-- * Apr. 2022 -- Mar. 2024: Leave of absence due to Long COVID -->
 * Sep. 2016 -- Dec. 2018: Undergraduate Research Opportunity Program
   * Institute of Industrial Science, The University of Tokyo

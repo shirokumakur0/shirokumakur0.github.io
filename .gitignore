@@ -1,2 +1,12 @@
 _site/
-
+.bundle/
+.jekyll-cache/
+.jekyll-metadata
+.sass-cache/
+vendor/bundle/
+node_modules/
+assets/js/main.min.js
+__pycache__/
+.DS_Store
+.lycheecache
+lychee/

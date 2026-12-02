@@ -1,6 +1,7 @@
 ---
 layout: archive
 title: "Talks and Presentations"
+description: "Research talks and presentations by Mitsuaki Obara on mathematical optimization and its applications."
 permalink: /talks/
 author_profile: true
 ---

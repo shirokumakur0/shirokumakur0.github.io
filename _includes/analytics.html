@@ -2,11 +2,15 @@
 
 {% case site.analytics.provider %}
 {% when "google" %}
-  {% include /analytics-providers/google.html %}
+  {% if site.analytics.google.tracking_id %}
+  {% include analytics-providers/google.html %}
+  {% endif %}
 {% when "google-universal" %}
-  {% include /analytics-providers/google-universal.html %}
+  {% if site.analytics.google.tracking_id %}
+  {% include analytics-providers/google-universal.html %}
+  {% endif %}
 {% when "custom" %}
-  {% include /analytics-providers/custom.html %}
+  {% include analytics-providers/custom.html %}
 {% endcase %}
 
 {% endif %}

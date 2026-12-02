@@ -1,31 +1,89 @@
-A Github Pages template for academic websites. This was forked (then detached) by [Stuart Geiger](https://github.com/staeiou) from the [Minimal Mistakes Jekyll Theme](https://mmistakes.github.io/minimal-mistakes/), which is © 2016 Michael Rose and released under the MIT License. See LICENSE.md.
+# Mitsuaki Obara — Academic website
 
-I think I've got things running smoothly and fixed some major bugs, but feel free to file issues or make pull requests if you want to improve the generic template / theme.
+[公開サイト](https://shirokumakur0.github.io/) のソースです。[Academic Pages](https://github.com/academicpages/academicpages.github.io) を基に、Jekyll で生成し GitHub Pages へ公開します。
 
-### Note: if you are using this repo and now get a notification about a security vulnerability, delete the Gemfile.lock file. 
+## ローカルで確認する
 
-# Instructions
+Node.js 24（[.node-version](.node-version)）、Ruby 3.4（[.ruby-version](.ruby-version)）、Bundler、Python 3.9 以降を用意します。Ruby/Node のバージョン管理ツールを使う場合は、各ファイルに記載されたバージョンを選択してください。
 
-1. Register a GitHub account if you don't have one and confirm your e-mail (required!)
-1. Fork [this repository](https://github.com/academicpages/academicpages.github.io) by clicking the "fork" button in the top right. 
-1. Go to the repository's settings (rightmost item in the tabs that start with "Code", should be below "Unwatch"). Rename the repository "[your GitHub username].github.io", which will also be your website's URL.
-1. Set site-wide configuration and create content & metadata (see below -- also see [this set of diffs](http://archive.is/3TPas) showing what files were changed to set up [an example site](https://getorg-testacct.github.io) for a user with the username "getorg-testacct")
-1. Upload any files (like PDFs, .zip files, etc.) to the files/ directory. They will appear at https://[your GitHub username].github.io/files/example.pdf.  
-1. Check status by going to the repository settings, in the "GitHub pages" section
-1. (Optional) Use the Jupyter notebooks or python scripts in the `markdown_generator` folder to generate markdown files for publications and talks from a TSV file.
+```sh
+npm ci
+bundle config set --local path vendor/bundle
+bundle install
+npm run serve
+```
 
-See more info at https://academicpages.github.io/
+ブラウザで <http://localhost:4000> を開きます。Markdown と CSS の変更は自動反映されます。`_config.yml` を変更したらサーバーを再起動してください。JavaScript を変更したときは `npm run build:js` を実行するか、別ターミナルで `npm run watch:js` を起動します。
 
-## To run locally (not on GitHub Pages, to serve on your own computer)
+公開前の確認は次の順に実行します。
 
-1. Clone the repository and made updates as detailed above
-1. Make sure you have ruby-dev, bundler, and nodejs installed: `sudo apt install ruby-dev ruby-bundler nodejs`
-1. Run `bundle clean` to clean up the directory (no need to run `--force`)
-1. Run `bundle install` to install ruby dependencies. If you get errors, delete Gemfile.lock and try again.
-1. Run `bundle exec jekyll liveserve` to generate the HTML and serve it from `localhost:4000` the local server will automatically rebuild and refresh the pages on change.
+```sh
+npm run build
+npm run check
+npm run test:ui
+```
 
-# Changelog -- bugfixes and enhancements
+`build` は JavaScript と HTML を生成し、`check` は生成済み `_site/` の内部リンク、ページ内リンク、画像・CSS 等の参照を検査します。`test:ui` は生成済みページを DOM 上で開き、メニューのキーボード操作・論文と News の件数を検査します。外部サイトのリンクは別の GitHub Actions ワークフローで検査します。
 
-There is one logistical issue with a ready-to-fork template theme like academic pages that makes it a little tricky to get bug fixes and updates to the core theme. If you fork this repository, customize it, then pull again, you'll probably get merge conflicts. If you want to save your various .yml configuration files and markdown files, you can delete the repository and fork it again. Or you can manually patch. 
+既存テーマの Sass には非推奨構文が残っており、ビルド時に警告が表示されます。現在の lockfile の組み合わせではビルドできますが、Sass の大きなバージョン更新時はテーマ側の移行も確認してください。
 
-To support this, all changes to the underlying code appear as a closed issue with the tag 'code change' -- get the list [here](https://github.com/academicpages/academicpages.github.io/issues?q=is%3Aclosed%20is%3Aissue%20label%3A%22code%20change%22%20). Each issue thread includes a comment linking to the single commit or a diff across multiple commits, so those with forked repositories can easily identify what they need to patch.
+## 内容を更新する
+
+| 内容 | 編集するファイル |
+| --- | --- |
+| 所属・自己紹介・連絡先 | `_pages/about.md` |
+| CV | `_pages/cv.md` |
+| 論文・国際会議論文 | `_publications/*.md` |
+| 発表 | `_pages/talks.md` |
+| News | `_data/news.yml` |
+| プロフィール画像・外部プロフィール・サイト情報 | `_config.yml` |
+| ナビゲーション | `_data/navigation.yml` |
+| 配色・表示調整 | `assets/css/custom.css` |
+
+配色は OS のライト／ダーク設定に自動追従します。手動の切替欄はなく、以前の選択設定も参照しません。数式のあるページは front matter に `math: true` を指定すると MathJax を読み込みます。未使用のサンプル授業・Markdown デモ・talkmap は `_config.yml` で公開対象から除外しています。
+
+### 論文
+
+既存の [`_publications/` のファイル](_publications/) をコピーして追加します。一覧 `/publications/` と個別ページは同じデータから生成します。
+
+- `title`、`authors`、`venue`、`details` に原典どおりの情報を記載します。`authors` は表示用 Markdown、`author_names` は機械可読メタデータ用の著者名配列です。両方を同じ著者順で更新してください。
+- `category` は `journals` または `conferences`。`order` はカテゴリ内の表示順で、小さい数が先です。
+- `year` は刊行年です。年しか判明していない場合に、便宜的な月日を `date` として追加しないでください。
+- `permalink` は個別ページの URL です。公開後は維持します。`description` には書誌に基づく短い説明を記載します。
+- `doi` は確認できた DOI のみ。`links` は `label` と `url` の配列で、Journal・arXiv・コード・資料など実在するリンクを追加できます。
+- `notes` と `abstract` は任意です。`abstract` を記載すると開閉できる要旨を表示します。
+
+書誌情報は個別ファイルに集約し、一覧用の `_pages/publications.md` を論文追加のたびに編集する必要はありません。
+
+### News
+
+`_data/news.yml` の先頭に新しい項目を追加します。新しい順に並べ、同じ月の表示順も配列で管理します。
+
+```yaml
+- date: "2026-03"
+  label: "Mar. 2026"
+  text: >-
+    Received a Ph.D. from The University of Tokyo.
+```
+
+`date` は月単位の `YYYY-MM`、`label` は表示する日付、`text` は Markdown または HTML を含む本文です。ホームでは高さを制限したスクロール枠に全件を表示し、`/news/` では通常の一覧として全件を表示します。ホームやアーカイブへ同じ本文を重複して記載しないでください。
+
+`/news/` に `redirect_from: /news` や `/News/` を追加しないでください。大文字小文字を区別しない macOS のファイルシステムでは転送ページが本文を上書きします。旧 `/News/` は GitHub Pages の 404 ページから JavaScript で `/news/` に案内します。
+
+## 検査と公開
+
+GitHub の **Settings → Pages → Build and deployment → Source** を **GitHub Actions** に設定します。
+
+- Pull Request と `master` への push: `.github/workflows/check.yml` でビルドと内部参照を検査します。
+- `master` への push: `.github/workflows/pages.yml` が検査に通った生成物を Pages へ公開します。
+- 定期実行・手動実行: `.github/workflows/links.yml` が外部リンクを検査します。出版社が自動アクセスを拒否する場合があるため、失敗時はリンク先を確認して判断します。この検査は公開とは独立しています。
+
+`assets/js/main.min.js` は `assets/js/_main.js` から生成するため、直接編集・コミットしません。`_site/`、`node_modules/`、`vendor/bundle/` も生成物です。依存関係は `package-lock.json` と `Gemfile.lock` で揃え、更新時は意図した依存を更新したうえでビルド・検査を実行してください。
+
+## Academic Pages の更新を参照する
+
+今回の比較基準は [Academic Pages の `c433dbd`](https://github.com/academicpages/academicpages.github.io/tree/c433dbd4f9f8295b9c010e33d764699220abf83b)（2026-11-18）です。
+
+今後は upstream の差分を確認し、必要な修正をファイル単位で取り込みます。このサイトでは論文データ、News、配色、ビルド手順を独自に管理しているため、一括マージやテンプレート全体の上書きは避け、取り込み後に `npm run build` と `npm run check`、主要ページの表示確認を行ってください。
+
+Academic Pages および元になった Minimal Mistakes のライセンス・著作権表示は [LICENSE](LICENSE) を参照してください。

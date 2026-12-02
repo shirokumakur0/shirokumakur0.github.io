@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#f4f7fb"/>
+  <rect x="0" y="0" width="20" height="630" fill="#17375e"/>
+  <g fill="none" stroke="#dae3ef" stroke-width="2">
+    <ellipse cx="1060" cy="300" rx="160" ry="230" transform="rotate(32 1060 300)"/>
+    <ellipse cx="1060" cy="300" rx="110" ry="200" transform="rotate(32 1060 300)"/>
+    <ellipse cx="1060" cy="300" rx="60" ry="160" transform="rotate(32 1060 300)"/>
+  </g>
+  <g font-family="Helvetica, Arial, sans-serif">
+    <text x="88" y="185" fill="#17375e" font-size="64" font-weight="700">Mitsuaki Obara</text>
+    <text x="90" y="265" fill="#26364c" font-size="38">Mathematical optimization</text>
+    <text x="90" y="338" fill="#526176" font-size="25">Control · Machine learning · Applications</text>
+    <path d="M90 397h160" stroke="#17375e" stroke-width="4"/>
+    <text x="90" y="455" fill="#526176" font-size="25">NTT Communication Science Laboratories</text>
+    <text x="90" y="548" fill="#17375e" font-size="23">shirokumakur0.github.io</text>
+  </g>
+</svg>

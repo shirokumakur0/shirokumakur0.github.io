@@ -1,0 +1,24 @@
+{% assign publication = include.publication %}
+<article class="publication-entry{% if include.detail %} publication-entry--detail{% endif %}">
+  {% unless include.detail %}
+  <h3 class="publication-entry__title">{{ publication.title | escape }}</h3>
+  {% endunless %}
+  <p class="publication-entry__authors">{{ publication.authors | markdownify | remove: '<p>' | remove: '</p>' | strip }}.</p>
+  <p class="publication-entry__venue"><cite>{{ publication.venue | escape }}</cite>, {{ publication.details | escape }}</p>
+  {% if publication.notes %}
+  <p class="publication-entry__notes">{{ publication.notes | markdownify | remove: '<p>' | remove: '</p>' | strip }}</p>
+  {% endif %}
+  {% if publication.abstract %}
+  <details class="publication-entry__abstract">
+    <summary>Abstract</summary>
+    {{ publication.abstract | markdownify }}
+  </details>
+  {% endif %}
+  {% if publication.links.size > 0 %}
+  <p class="publication-entry__links">
+    {% for link in publication.links %}
+    <a class="btn btn--small" href="{{ link.url | escape }}" aria-label="{{ link.label | escape }}: {{ publication.title | escape }}">{{ link.label | escape }}</a>
+    {% endfor %}
+  </p>
+  {% endif %}
+</article>

@@ -1,0 +1,47 @@
+name: Check external links
+
+on:
+  schedule:
+    - cron: '23 3 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: external-links
+  cancel-in-progress: true
+
+jobs:
+  links:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      JEKYLL_ENV: production
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7.2.0
+        with:
+          node-version-file: .node-version
+          cache: npm
+      - uses: ruby/setup-ruby@v1
+        with:
+          # ruby/setup-ruby reads the committed .ruby-version automatically.
+          bundler-cache: true
+      - run: npm ci
+      - run: npm run build:js
+      - run: bundle exec jekyll build --strict_front_matter
+      # Publisher sites may block automated clients. Review the report before
+      # replacing a citation; this independent job never blocks deployment.
+      - name: Check external HTTP links
+        uses: lycheeverse/lychee-action@v2.9.0
+        with:
+          args: >-
+            --no-progress --scheme https --scheme http
+            --exclude '^https?://shirokumakur0[.]github[.]io(?:/|$)'
+            --max-concurrency 4 --max-retries 2 --timeout 30
+            './_site/**/*.html'
+          fail: true
+          jobSummary: true

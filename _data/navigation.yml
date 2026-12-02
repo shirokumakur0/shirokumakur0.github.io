@@ -1,8 +1,5 @@
 # main links links
 main:
-  # - title: "News"
-  #  url: /News/   
-  
   - title: "Curriculum Vitae"
     url: /cv/
     

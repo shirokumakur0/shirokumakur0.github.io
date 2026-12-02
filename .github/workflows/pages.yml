@@ -1,0 +1,71 @@
+name: Deploy site to Pages
+
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      pages: read
+    env:
+      JEKYLL_ENV: production
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7.2.0
+        with:
+          node-version-file: .node-version
+          cache: npm
+      - uses: ruby/setup-ruby@v1
+        with:
+          # ruby/setup-ruby reads the committed .ruby-version automatically.
+          bundler-cache: true
+      - run: npm ci
+      - run: npm run build:js
+      - name: Configure Pages
+        id: pages
+        uses: actions/configure-pages@v6.0.0
+      - name: Build site
+        env:
+          PAGES_BASEURL: ${{ steps.pages.outputs.base_path }}
+        run: bundle exec jekyll build --strict_front_matter --baseurl "$PAGES_BASEURL"
+      - name: Test link checker
+        run: python3 scripts/test-check-site.py
+      - name: Check navigation and rendered content
+        run: npm run test:ui
+      - name: Check internal links and assets
+        env:
+          PAGES_BASEURL: ${{ steps.pages.outputs.base_path }}
+        run: python3 scripts/check-site.py _site --baseurl "$PAGES_BASEURL"
+      - uses: actions/upload-pages-artifact@v5.0.0
+        with:
+          path: _site
+
+  deploy:
+    if: github.ref == 'refs/heads/master'
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5

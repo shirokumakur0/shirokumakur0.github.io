@@ -10,7 +10,7 @@ locale                   : "en-US"
 title                    : "Mitsuaki Obara | 小原光暁"
 title_separator          : "-"
 name                     : &name "Mitsuaki Obara"
-description              : &description "Researcher"
+description              : &description "Mitsuaki Obara is a researcher at NTT working on mathematical optimization and its applications to control and machine learning."
 url                      : https://shirokumakur0.github.io # the base hostname & protocol for your site e.g. "https://mmistakes.github.io"
 baseurl                  : "" # the subpath of your site, e.g. "/blog"
 repository               : "shirokumakur0/shirokumakur0.github.io"
@@ -62,18 +62,22 @@ facebook:
   username               :
   app_id                 :
   publisher              :
-og_image                 :  # Open Graph/Twitter default site image
+og_image                 : "social-card.png"
+og_description           : "Mitsuaki Obara — Mathematical Optimization"
 # For specifying social profiles
 # - https://developers.google.com/structured-data/customize/social-profiles
 social:
   type                   : # Person or Organization (defaults to Person)
   name                   : # If the user or organization name differs from the site's name
-  links: # An array of links to social media profiles
+  links:
+    - https://github.com/shirokumakur0
+    - https://orcid.org/0000-0002-3731-6776
+    - https://scholar.google.co.jp/citations?user=T5QdZ80AAAAJ
 
 
 # Analytics
 analytics:
-  provider               :  "google-universal" # false (default), "google", "google-universal", "custom"
+  provider               : false
   google:
     tracking_id          :
 
@@ -82,8 +86,10 @@ analytics:
 author:
   name             : "Mitsuaki Obara"
   avatar           : "photo_2026.JPG"
+  avatar_small     : "photo_2026-175.jpg"
+  avatar_large     : "photo_2026-350.jpg"
   bio              : "Researcher at NTT, Inc."
-  location         : "Tokyo, Japan"
+  location         : "Kyoto, Japan"
   employer         :
   pubmed           : #"https://www.ncbi.nlm.nih.gov/pubmed/?term=john+snow"
   googlescholar    : "https://scholar.google.co.jp/citations?hl=ja&user=T5QdZ80AAAAJ"
@@ -103,7 +109,7 @@ author:
   impactstory      : #"https://profiles.impactstory.org/u/xxxx-xxxx-xxxx-xxxx"
   lastfm           :
   linkedin         : "mitsuaki-obara"
-  orcid            : "http://orcid.org/0000-0002-3731-6776"
+  orcid            : "https://orcid.org/0000-0002-3731-6776"
   pinterest        :
   soundcloud       :
   stackoverflow    : # http://stackoverflow.com/users/123456/username
@@ -123,6 +129,18 @@ include:
   - _pages
   - files
 exclude:
+  - .github
+  - scripts
+  - talkmap
+  - talkmap.py
+  - talkmap.ipynb
+  - _pages/markdown.md
+  - _teaching
+  - CONTRIBUTING.md
+  - package-lock.json
+  - Gemfile.lock
+  - .lycheecache
+  - lychee
   - "*.sublime-project"
   - "*.sublime-workspace"
   - .asset-cache
@@ -176,7 +194,7 @@ kramdown:
 # Collections
 collections:
   teaching:
-    output: true
+    output: false
     permalink: /:collection/:path/
   publications:
     output: true
@@ -187,6 +205,12 @@ collections:
   talks:
     output: true
     permalink: /:collection/:path/
+
+publication_category:
+  journals:
+    title: "Journal Articles"
+  conferences:
+    title: "Conference Proceedings"
 
 
 # Defaults
@@ -225,8 +249,8 @@ defaults:
     values:
       layout: single
       author_profile: true
-      share: true
-      comments: true
+      share: false
+      comments: false
   # _portfolio
   - scope:
       path: ""
@@ -255,23 +279,19 @@ sass:
 permalink: /:categories/:title/
 # paginate: 5 # amount of posts to show
 # paginate_path: /page:num/
-timezone: America/Los_Angeles # http://en.wikipedia.org/wiki/List_of_tz_database_time_zones
+timezone: Asia/Tokyo
 
 
 # Plugins
 plugins:
-  - jekyll-paginate
   - jekyll-sitemap
-  - jekyll-gist
   - jekyll-feed
   - jekyll-redirect-from
 # mimic GitHub Pages with --safe
 whitelist:
-  - jekyll-paginate
   - jekyll-sitemap
-  - jekyll-gist
   - jekyll-feed
-  - jemoji
+  - jekyll-redirect-from
 
 
 # Archives
