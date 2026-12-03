@@ -4,11 +4,6 @@
   <div class="masthead__inner-wrap">
     <nav id="site-nav" class="site-nav" aria-label="Main navigation">
       <a class="site-nav__brand" href="{{ base_path }}/">{{ site.title }}</a>
-      <div class="site-nav__controls">
-        <button class="site-nav__toggle" type="button" aria-expanded="false" aria-controls="site-nav-links" hidden>
-          <span aria-hidden="true" class="menu-icon">☰</span> Menu
-        </button>
-      </div>
       <ul id="site-nav-links" class="site-nav__links">
         {% for link in site.data.navigation.main %}
           {% if link.url contains 'http' %}

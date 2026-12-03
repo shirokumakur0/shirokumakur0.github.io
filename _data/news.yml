@@ -1,6 +1,11 @@
 # Keep entries in reverse chronological order; dates record month precision only.
 # Text accepts Markdown and HTML links.
 
+- date: "2026-12"
+  label: "Dec. 2026"
+  text: >-
+    One paper has been accepted to the 41st Annual AAAI Conference on Artificial Intelligence.
+
 - date: "2026-05"
   label: "May 2026"
   text: >-

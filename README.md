@@ -23,7 +23,7 @@ npm run check
 npm run test:ui
 ```
 
-`build` は JavaScript と HTML を生成し、`check` は生成済み `_site/` の内部リンク、ページ内リンク、画像・CSS 等の参照を検査します。`test:ui` は生成済みページを DOM 上で開き、メニューのキーボード操作・論文と News の件数を検査します。外部サイトのリンクは別の GitHub Actions ワークフローで検査します。
+`build` は JavaScript と HTML を生成し、`check` は生成済み `_site/` の内部リンク、ページ内リンク、画像・CSS 等の参照を検査します。`test:ui` は生成済みページを DOM 上で開き、ナビゲーションとプロフィールリンクの常時表示・リンクの読み上げ名・論文と News の件数を検査します。外部サイトのリンクは別の GitHub Actions ワークフローで検査します。
 
 既存テーマの Sass には非推奨構文が残っており、ビルド時に警告が表示されます。現在の lockfile の組み合わせではビルドできますが、Sass の大きなバージョン更新時はテーマ側の移行も確認してください。
 
@@ -41,6 +41,8 @@ npm run test:ui
 | 配色・表示調整 | `assets/css/custom.css` |
 
 配色は OS のライト／ダーク設定に自動追従します。手動の切替欄はなく、以前の選択設定も参照しません。数式のあるページは front matter に `math: true` を指定すると MathJax を読み込みます。未使用のサンプル授業・Markdown デモ・talkmap は `_config.yml` で公開対象から除外しています。
+
+幅925px未満の画面では、プロフィールをトップページだけに表示します。CV・Publications・Talks・Newsなどの下層ページはナビゲーションの直後に本文を表示し、PCでは従来どおり左側にプロフィールを表示します。
 
 ### 論文
 
@@ -66,7 +68,7 @@ npm run test:ui
     Received a Ph.D. from The University of Tokyo.
 ```
 
-`date` は月単位の `YYYY-MM`、`label` は表示する日付、`text` は Markdown または HTML を含む本文です。ホームでは高さを制限したスクロール枠に全件を表示し、`/news/` では通常の一覧として全件を表示します。ホームやアーカイブへ同じ本文を重複して記載しないでください。
+`date` は月単位の `YYYY-MM`、`label` は表示する日付、`text` は Markdown または HTML を含む本文です。ホームには先頭の最新5件を通常の一覧で表示し、「View all news」から `/news/` の全件一覧へ移動できます。ホームやアーカイブへ同じ本文を重複して記載しないでください。
 
 `/news/` に `redirect_from: /news` や `/News/` を追加しないでください。大文字小文字を区別しない macOS のファイルシステムでは転送ページが本文を上書きします。旧 `/News/` は GitHub Pages の 404 ページから JavaScript で `/news/` に案内します。
 

@@ -33,8 +33,6 @@ Contact
 
 News
 --------
-<div class="news-scroll" role="region" aria-labelledby="news" tabindex="0">
-{% include news-list.html %}
-</div>
+{% include news-list.html limit=5 %}
 
 <p class="news-archive-link"><a href="{{ "/news/" | relative_url }}">View all news</a></p>
