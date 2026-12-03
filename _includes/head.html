@@ -10,6 +10,9 @@
 
 <script>
   document.documentElement.className = document.documentElement.className.replace(/\bno-js\b/g, '') + ' js ';
+  if (/iPhone|Android/i.test(navigator.userAgent)) {
+    document.documentElement.classList.add('has-compact-header');
+  }
 </script>
 
 <!-- For all browsers -->

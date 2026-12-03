@@ -79,7 +79,8 @@ h1, h2, h3, h4, h5, h6 { color: var(--site-heading); }
   gap: 1rem 1.25rem;
 }
 .site-nav__brand {
-  flex: 1 1 100%;
+  flex: 0 1 auto;
+  margin-inline-end: auto;
   color: var(--site-heading);
   font-size: 1.12rem;
   font-weight: 650;
@@ -97,6 +98,11 @@ h1, h2, h3, h4, h5, h6 { color: var(--site-heading); }
   border-top: 1px solid var(--site-border);
 }
 .site-nav__links li { margin: 0; }
+.site-nav__home { display: none; }
+/* Use the compact header on iPhone and Android, in either orientation. */
+.has-compact-header .site-nav__brand { display: none; }
+.has-compact-header .site-nav__home { display: list-item; }
+.has-compact-header .site-nav__links { border-top: 0; padding-top: 0; }
 .site-nav__links a {
   display: block;
   padding: 0.65rem 0;
@@ -278,7 +284,6 @@ ins { border-bottom-color: currentColor; }
 .page__footer-copyright { margin-top: 0.65rem; font-size: 0.75rem; }
 
 @media (min-width: 600px) {
-  .site-nav__brand { flex: 1; }
   .news-list__item { display: grid; grid-template-columns: 6.25rem minmax(0, 1fr); gap: 1rem; }
   .news-list__date { padding-top: 0.15rem; }
 }

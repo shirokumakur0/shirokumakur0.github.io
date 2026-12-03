@@ -12,8 +12,9 @@ function assertNavigation(doc, context) {
   assert.ok(panel, `${context}: navigation exists`);
   assert.equal(doc.querySelector('.site-nav__toggle'), null, `${context}: navigation needs no Menu button`);
   const links = Array.from(panel.querySelectorAll('a'));
-  assert.deepEqual(links.map(link => link.textContent.trim()), ['Curriculum Vitae', 'Publications', 'Talks'], `${context}: full navigation labels`);
-  assert.deepEqual(links.map(link => new URL(link.getAttribute('href'), 'http://localhost:4000').pathname), ['/cv/', '/publications/', '/talks/'], `${context}: navigation destinations`);
+  // Home is retained in markup; CSS shows it only on iPhone and Android.
+  assert.deepEqual(links.map(link => link.textContent.trim()), ['Home', 'Curriculum Vitae', 'Publications', 'Talks'], `${context}: full navigation labels`);
+  assert.deepEqual(links.map(link => new URL(link.getAttribute('href'), 'http://localhost:4000').pathname), ['/', '/cv/', '/publications/', '/talks/'], `${context}: navigation destinations`);
   for (const link of links) {
     assert.equal(link.closest('[hidden]'), null, `${context}: ${link.textContent.trim()} is directly available`);
   }
