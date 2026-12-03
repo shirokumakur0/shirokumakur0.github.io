@@ -46,12 +46,12 @@ npm run test:ui
 
 ### 論文
 
-既存の [`_publications/` のファイル](_publications/) をコピーして追加します。一覧 `/publications/` と個別ページは同じデータから生成します。
+既存の [`_publications/` のファイル](_publications/) をコピーして追加します。このデータから一覧 `/publications/` を生成します。論文ごとのサイト内ページは生成せず、HTML・XMLのSitemapにも掲載しません。
 
 - `title`、`authors`、`venue`、`details` に原典どおりの情報を記載します。`authors` は表示用 Markdown、`author_names` は機械可読メタデータ用の著者名配列です。両方を同じ著者順で更新してください。
 - `category` は `journals` または `conferences`。`order` はカテゴリ内の表示順で、小さい数が先です。
 - `year` は刊行年です。年しか判明していない場合に、便宜的な月日を `date` として追加しないでください。
-- `permalink` は個別ページの URL です。公開後は維持します。`description` には書誌に基づく短い説明を記載します。
+- `description` には書誌に基づく短い説明を記載します。既存の `permalink` は過去の個別ページ用で、現在はページを生成しません。
 - `doi` は確認できた DOI のみ。`links` は `label` と `url` の配列で、Journal・arXiv・コード・資料など実在するリンクを追加できます。
 - `notes` と `abstract` は任意です。`abstract` を記載すると開閉できる要旨を表示します。
 
